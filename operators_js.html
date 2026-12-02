@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>    
+        .divCell {
+            width: 30px;
+            height: 30px;
+            box-sizing: border-box;
+            border-radius: 5px;
+            background-color: #c0c0c0;
+        }
+    
+        .divTextRow {
+            width: 100px;
+            height: 30px;
+            box-sizing: border-box;
+            text-align: right;
+            line-height: 30px;
+        }
+    
+        .divTextCol {
+            width: 30px;
+            height: 100px;
+            box-sizing: border-box;
+            line-height: 30px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+    </style>
+    <script>
+        const fun1 = () => {};
+        const fun2 = () => {};
+        const x1 = [undefined, null, 0, 1, 0.0, 1.0, 0n, 1n, Infinity, NaN, false, true, "", "0", "1", "false", "true", [], [[]], [0], [1], {}, [{}], fun1, Symbol(""), Symbol("0"), Symbol("1")];
+        const x2 = [undefined, null, 0, 1, 0.0, 1.0, 0n, 1n, Infinity, NaN, false, true, "", "0", "1", "false", "true", [], [[]], [0], [1], {}, [{}], fun2, Symbol(""), Symbol("0"), Symbol("1")];
+        const y = ['undefined', 'null', '0', '1', '0.0', '1.0', '0n', '1n', 'Infinity', 'NaN', 'false', 'true', '""', '"0"', '"1"', '"false"', '"true"', '[]', '[[]]', '[0]', '[1]', '{}', '[{}]', '() => {}', 'Symbol("")', 'Symbol("0")', 'Symbol("1")'];
+        const z = x1.map(item => typeof item);
+        console.log(z);
+
+        function typeToColor(type) {
+            switch (type) {
+                case 'undefined': return 'silver';
+                case 'number': return 'red';
+                case 'bigint': return 'fuchsia';
+                case 'boolean': return 'blue';
+                case 'string': return 'lime';
+                case 'object': return 'aqua';
+                case 'function': return 'black';
+                case 'symbol': return 'orange';
+                default: return 'black';
+            }
+        }
+    </script>
+</head>
+<body>
+    <div>
+        <a href="index.html">index</a>
+        <a href="num_col_uni.html">numbers-htmlcolors-unicode</a>
+        <a href="latex-converter.html">latex-converter</a>
+        <a href="./operators_js.html">js operators</a>
+    </div>
+    <div id="JStable">
+        <h1>js operators: 
+            <span style="background-color: lightgreen; border-radius: 5px;">x1 == x2</span>, 
+            <span style="background-color: green; border-radius: 5px;">x1 === x2</span>,
+            <span style="border-radius: 5px; border: 2px solid black;">x1 == x1</span>
+            <span style="border-radius: 5px; border: 2px solid red;">x1 === x1</span>
+        </h1>
+        <p>
+            значения функции <code>typeof()</code>:
+            <span style="color: silver;">undefined</span>,
+            <span style='color: red;'>number</span>,
+            <span style="color: fuchsia;">bigint</span>
+            <span style='color: blue;'>boolean</span>,
+            <span style='color: lime;'>string</span>,
+            <span style='color: aqua;'>object</span>,
+            <span style="color: black;">function</span>,
+            <span style="color: orange;">symbol</span>
+        </p>
+    </div>
+
+    <script>
+        const JStable = document.getElementById("JStable");
+        const divRow = document.createElement("div");
+        divRow.style.display = "flex";
+        divRow.style.flexDirection = "row";
+        JStable.appendChild(divRow);
+
+        const divTextRow = document.createElement("div");
+        divTextRow.className = "divTextRow";
+        divRow.appendChild(divTextRow);
+        for (let i = 0; i < x1.length; i++) {
+            const divTextCol = document.createElement("div");
+            divTextCol.innerHTML = "&nbsp;" + y[i];
+            divTextCol.style.color = typeToColor(typeof x1[i]);
+            divTextCol.className = "divTextCol";
+            divRow.appendChild(divTextCol);
+        }
+
+        for (let i = 0; i < x1.length; i++) {
+            const divRow = document.createElement("div");
+            divRow.style.display = "flex";
+            divRow.style.flexDirection = "row";
+            JStable.appendChild(divRow);
+
+            const divTextRow = document.createElement("div");
+            divTextRow.innerHTML = y[i] + "&nbsp;";
+            divTextRow.style.color = typeToColor(typeof x1[i]);
+            divTextRow.className = "divTextRow";
+            divRow.appendChild(divTextRow);
+
+            for (let j = 0; j < x2.length; j++) {
+                const divCell = document.createElement("div");
+                divCell.className = "divCell";
+                if (x1[i] == x2[j]) {divCell.style.backgroundColor = "lightgreen";}
+                if (x1[i] === x2[j]) {divCell.style.backgroundColor = "green";}
+                if (x1[i] == x1[j]) {divCell.style.border = "2px solid black";}
+                if (x1[i] === x1[j]) {divCell.style.border = "2px solid red";}
+                divRow.appendChild(divCell);
+            }
+        }
+    </script>
+</body>
+</html>
